@@ -34,8 +34,11 @@
             FirstName = new DataGridViewTextBoxColumn();
             LastName = new DataGridViewTextBoxColumn();
             DateOfBirth = new DataGridViewTextBoxColumn();
+            toolStrip1 = new ToolStrip();
+            tsbAdd = new ToolStripButton();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
+            toolStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
@@ -103,17 +106,41 @@
             DateOfBirth.ReadOnly = true;
             DateOfBirth.Width = 150;
             // 
+            // toolStrip1
+            // 
+            toolStrip1.ImageScalingSize = new Size(24, 24);
+            toolStrip1.Items.AddRange(new ToolStripItem[] { tsbAdd });
+            toolStrip1.Location = new Point(0, 0);
+            toolStrip1.Name = "toolStrip1";
+            toolStrip1.Size = new Size(876, 34);
+            toolStrip1.TabIndex = 5;
+            toolStrip1.Text = "toolStrip1";
+            // 
+            // tsbAdd
+            // 
+            tsbAdd.Image = Properties.Resources.Add_User__Streamline_Block_Free;
+            tsbAdd.ImageTransparentColor = Color.Magenta;
+            tsbAdd.Name = "tsbAdd";
+            tsbAdd.Size = new Size(99, 29);
+            tsbAdd.Text = "Додати";
+            tsbAdd.ToolTipText = "Додати студента";
+            tsbAdd.Click += tsbAdd_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(876, 451);
+            Controls.Add(toolStrip1);
             Controls.Add(groupBox1);
             Name = "Form1";
             Text = "Form1";
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
+            toolStrip1.ResumeLayout(false);
+            toolStrip1.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -123,5 +150,7 @@
         private DataGridViewTextBoxColumn FirstName;
         private DataGridViewTextBoxColumn LastName;
         private DataGridViewTextBoxColumn DateOfBirth;
+        private ToolStrip toolStrip1;
+        private ToolStripButton tsbAdd;
     }
 }
